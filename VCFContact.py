@@ -138,22 +138,22 @@ class VCFContact(object):
     
     def MergeContacts(self, sourceContact):
         self.Adresses.extend(sourceContact.Adresses)
-        if self.BDay == None:
+        if not self.BDay:
             self.BDay = sourceContact.BDay
-        self.Caterories.extend(sourceContact.Categories)
+        self.Caterories.extend(sourceContact.Caterories)
         self.EMails.extend(sourceContact.EMails)
-        if self.GEO == None:
+        if not self.GEO:
             self.GEO = sourceContact.GEO
         self.JobTitles.extend(sourceContact.JobTitles)
         self.Labels.extend(sourceContact.Labels)
-        if self.Lang == None:
+        if not self.Lang:
             self.Lang = sourceContact.Lang
-        if self.Name == None:
+        if not self.Name:
             self.Name = sourceContact.Name
         self.Notes.extend(sourceContact.Notes)
         self.PhoneNumbers.extend(sourceContact.PhoneNumbers)
         self.Revs.extend(sourceContact.Revs)
-        if self.TZ == None:
+        if not self.TZ:
             self.TZ = sourceContact.TZ
 
     def __str__(self):

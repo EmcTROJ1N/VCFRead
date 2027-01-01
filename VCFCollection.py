@@ -57,7 +57,7 @@ class VCFCollection(object):
         idxs = []
         for i in range(len(self.Source) - 1):
             for j in range(i + 1, len(self.Source)):
-                if self.Source[i].IsMathPhones(self.Source[j]):
+                if self.Source[i].IsMatchPhones(self.Source[j]):
                     self.Source[j].MergeContacts(self.Source[i])
                     idxs.append(i)
                     break
