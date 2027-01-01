@@ -30,8 +30,13 @@ class VCFContact(object):
         
         # Name
 
-        FN = list(filter(re.compile(r"N.*:*").match, vcfArr))[0]
-        initials = re.search(r":.*;.*;.*;.*;.*", FN).group(0)[1:].split(";")
+        FN = next((line for line in vcfArr if re.match(r"^N[;:]", line, re.I)), "")
+        if FN:
+            initials = FN.partition(":")[2].split(";")
+        else:
+            formatted = next((line for line in vcfArr if re.match(r"^FN[;:]", line, re.I)), "")
+            initials = ["", formatted.partition(":")[2]]
+        initials.extend([""] * (5 - len(initials)))
         self.Name = dict(zip(
         [
             "LastName",
