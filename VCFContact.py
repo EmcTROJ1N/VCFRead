@@ -3,13 +3,15 @@ import datetime
 
 class VCFContact(object):
     def __init__(self, vcfStr):
-        vcfArr = vcfStr.split("\n")
+        vcfArr = vcfStr.splitlines()
         vcfArr = list(filter(None, vcfArr))
         tmpVcf = [vcfArr[0]]
         
         for i in range(1, len(vcfArr)):
-            if (len(tmpVcf[-1]) > 110 and vcfArr[i][0].isalpha() == False):
-                if vcfArr[i][0] in ["=", " ", "\t"]:
+            if vcfArr[i].startswith((" ", "\t")):
+                tmpVcf[-1] += vcfArr[i][1:]
+            elif (len(tmpVcf[-1]) > 110 and vcfArr[i][0].isalpha() == False):
+                if vcfArr[i][0] == "=":
                     tmpVcf[-1] += vcfArr[i][1:]
                 else:
                     tmpVcf[-1] += vcfArr[i]
